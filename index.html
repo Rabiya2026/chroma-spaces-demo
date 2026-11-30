@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHROMA SPACES — Bespoke Architecture & Interior Studio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>CHROMA SPACES — Bespoke Architecture &amp; Interior Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       background-color: #0b0c10;
       color: #f8f6f2;
       overflow-x: hidden;
@@ -19,6 +19,7 @@
     .glass-card {
       background: rgba(255, 255, 255, 0.04);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
     .accent-gradient {
@@ -26,42 +27,60 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-[#f59e0b] selection:text-black">
+<body id="top" class="antialiased selection:bg-[#f59e0b] selection:text-black">
 
   <!-- Navbar -->
-  <nav class="fixed top-0 w-full z-50 glass-card border-b border-white/5">
+  <nav class="fixed top-0 w-full z-50 glass-card border-b border-white/10">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="#" class="text-2xl font-serif-display tracking-widest uppercase text-white">
+      <a href="#top" class="text-2xl font-serif-display tracking-widest uppercase text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbbf24] rounded">
         Chroma<span class="text-[#f59e0b]">Spaces</span>
       </a>
+
       <div class="hidden md:flex items-center space-x-8 text-sm text-neutral-300">
         <a href="#projects" class="hover:text-[#f59e0b] transition">Signature Works</a>
         <a href="#services" class="hover:text-[#f59e0b] transition">Services</a>
         <a href="#process" class="hover:text-[#f59e0b] transition">Discovery</a>
       </div>
-      <button onclick="openModal()" class="px-5 py-2.5 text-xs uppercase tracking-widest font-semibold text-white accent-gradient rounded-full hover:opacity-90 transition cursor-pointer">
+
+      <div class="flex items-center gap-3">
+        <button type="button" data-open-modal class="hidden sm:inline-flex px-5 py-2.5 text-xs uppercase tracking-widest font-semibold text-white accent-gradient rounded-full hover:opacity-90 transition cursor-pointer">
+          Book Free Consultation
+        </button>
+        <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2 rounded-lg glass-card text-neutral-200 hover:text-white transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0e1016]/95 backdrop-blur-xl px-6 py-5 space-y-4">
+      <a href="#projects" class="mobile-nav-link block text-sm text-neutral-200 hover:text-[#fbbf24] transition">Signature Works</a>
+      <a href="#services" class="mobile-nav-link block text-sm text-neutral-200 hover:text-[#fbbf24] transition">Services</a>
+      <a href="#process" class="mobile-nav-link block text-sm text-neutral-200 hover:text-[#fbbf24] transition">Discovery</a>
+      <button type="button" data-open-modal class="w-full py-3 text-xs uppercase tracking-widest font-semibold text-white accent-gradient rounded-full hover:opacity-90 transition cursor-pointer">
         Book Free Consultation
       </button>
     </div>
   </nav>
 
   <!-- Hero Section with Looping Background Video -->
-  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
-    <!-- Looping Architectural Assembly Video -->
+  <section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
     <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0 opacity-75">
       <source src="hero-bg.mp4" type="video/mp4" />
     </video>
 
     <!-- Soft Dark Gradient Overlay for Crisp Text Readability -->
-    <div class="absolute inset-0 bg-gradient-to-r from-[#0b0c10]/90 via-[#0b0c10]/60 to-transparent pointer-events-none z-10"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0b0c10]/95 via-[#0b0c10]/70 to-[#0b0c10]/25 pointer-events-none z-10"></div>
 
     <div class="relative z-20 max-w-7xl mx-auto px-6 w-full grid md:grid-cols-12 gap-12 items-center">
       <div class="md:col-span-7 space-y-6">
         <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full glass-card text-xs uppercase tracking-widest text-[#fbbf24]">
           <span class="w-1.5 h-1.5 rounded-full bg-[#fbbf24] animate-pulse"></span>
-          <span>Bespoke Architecture & Interior Design</span>
+          <span>Bespoke Architecture &amp; Interior Design</span>
         </div>
-        <h1 class="text-5xl md:text-7xl font-serif-display leading-[1.06] text-white">
+        <h1 class="text-5xl sm:text-6xl md:text-7xl font-serif-display leading-[1.06] text-white">
           Architecture That <span class="italic text-[#fbbf24]">Moves</span> With You.
         </h1>
         <p class="text-neutral-200 text-base md:text-lg max-w-xl leading-relaxed font-light">
@@ -69,7 +88,7 @@
         </p>
 
         <div class="pt-3 flex flex-wrap gap-4">
-          <button onclick="openModal()" class="px-7 py-3.5 text-xs uppercase tracking-widest font-semibold text-white accent-gradient rounded-full hover:scale-[1.02] transition cursor-pointer">
+          <button type="button" data-open-modal class="px-7 py-3.5 text-xs uppercase tracking-widest font-semibold text-white accent-gradient rounded-full hover:scale-[1.02] transition cursor-pointer">
             Schedule Private Walkthrough
           </button>
           <a href="#projects" class="px-7 py-3.5 text-xs uppercase tracking-widest font-medium text-white glass-card rounded-full hover:bg-white/10 transition">
@@ -96,25 +115,25 @@
   </section>
 
   <!-- Selected Projects with Filter & High-Res Photos -->
-  <section id="projects" class="py-24 max-w-7xl mx-auto px-6">
+  <section id="projects" class="scroll-mt-20 py-24 max-w-7xl mx-auto px-6">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
       <div>
         <p class="text-xs uppercase tracking-widest text-[#fbbf24] mb-2">Curated Portfolio</p>
         <h2 class="text-4xl md:text-5xl font-serif-display text-white">Signature Residences</h2>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <button onclick="filterProjects('all', this)" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full accent-gradient text-white font-semibold cursor-pointer">All</button>
-        <button onclick="filterProjects('villa', this)" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full glass-card text-neutral-300 hover:text-white cursor-pointer">Luxury Villas</button>
-        <button onclick="filterProjects('penthouse', this)" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full glass-card text-neutral-300 hover:text-white cursor-pointer">Penthouses</button>
-        <button onclick="filterProjects('commercial', this)" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full glass-card text-neutral-300 hover:text-white cursor-pointer">Boutique Spaces</button>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+        <button type="button" data-filter="all" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full accent-gradient text-white font-semibold cursor-pointer transition">All</button>
+        <button type="button" data-filter="villa" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full glass-card text-neutral-300 hover:text-white cursor-pointer transition">Luxury Villas</button>
+        <button type="button" data-filter="penthouse" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full glass-card text-neutral-300 hover:text-white cursor-pointer transition">Penthouses</button>
+        <button type="button" data-filter="commercial" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full glass-card text-neutral-300 hover:text-white cursor-pointer transition">Boutique Spaces</button>
       </div>
     </div>
 
     <div class="grid md:grid-cols-3 gap-8">
       <!-- Project 1 -->
-      <div class="project-card group rounded-2xl overflow-hidden glass-card transition duration-500 hover:-translate-y-1" data-category="villa">
-        <div class="relative h-72 overflow-hidden bg-neutral-900">
-          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="The Terracotta Courtyard" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+      <article class="project-card group rounded-2xl overflow-hidden glass-card transition duration-500 hover:-translate-y-1 hover:border-[#fbbf24]/30" data-category="villa">
+        <div class="relative aspect-[4/3] overflow-hidden bg-neutral-900">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="The Terracotta Courtyard luxury villa in Hyderabad" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
           <span class="absolute top-4 left-4 px-3 py-1 text-[10px] uppercase tracking-widest bg-black/75 backdrop-blur-md text-[#fbbf24] rounded-full">Luxury Villa</span>
         </div>
         <div class="p-6">
@@ -124,14 +143,16 @@
           </div>
           <h3 class="text-2xl font-serif-display text-white mb-2">The Terracotta Courtyard</h3>
           <p class="text-sm text-neutral-400 font-light leading-relaxed mb-4">Double-height limestone living pavilion with sunken lounge and seamless indoor-outdoor water gardens.</p>
-          <button onclick="openModal('The Terracotta Courtyard')" class="text-xs uppercase tracking-widest text-[#fbbf24] hover:underline cursor-pointer">Request Case Study →</button>
+          <button type="button" data-open-modal data-project="The Terracotta Courtyard" data-project-type="Luxury Villa / Residence" class="text-xs uppercase tracking-widest text-[#fbbf24] hover:underline cursor-pointer">
+            Request Case Study &rarr;
+          </button>
         </div>
-      </div>
+      </article>
 
       <!-- Project 2 -->
-      <div class="project-card group rounded-2xl overflow-hidden glass-card transition duration-500 hover:-translate-y-1" data-category="penthouse">
-        <div class="relative h-72 overflow-hidden bg-neutral-900">
-          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Emerald Sky Penthouse" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+      <article class="project-card group rounded-2xl overflow-hidden glass-card transition duration-500 hover:-translate-y-1 hover:border-[#fbbf24]/30" data-category="penthouse">
+        <div class="relative aspect-[4/3] overflow-hidden bg-neutral-900">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Emerald Sky Penthouse in Bengaluru" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
           <span class="absolute top-4 left-4 px-3 py-1 text-[10px] uppercase tracking-widest bg-black/75 backdrop-blur-md text-[#fbbf24] rounded-full">Penthouse</span>
         </div>
         <div class="p-6">
@@ -141,14 +162,16 @@
           </div>
           <h3 class="text-2xl font-serif-display text-white mb-2">Emerald Sky Penthouse</h3>
           <p class="text-sm text-neutral-400 font-light leading-relaxed mb-4">Smoked oak millwork, jewel-toned velvet upholstery, and automated warm lighting overlooking the skyline.</p>
-          <button onclick="openModal('Emerald Sky Penthouse')" class="text-xs uppercase tracking-widest text-[#fbbf24] hover:underline cursor-pointer">Request Case Study →</button>
+          <button type="button" data-open-modal data-project="Emerald Sky Penthouse" data-project-type="Apartment / Penthouse" class="text-xs uppercase tracking-widest text-[#fbbf24] hover:underline cursor-pointer">
+            Request Case Study &rarr;
+          </button>
         </div>
-      </div>
+      </article>
 
       <!-- Project 3 -->
-      <div class="project-card group rounded-2xl overflow-hidden glass-card transition duration-500 hover:-translate-y-1" data-category="commercial">
-        <div class="relative h-72 overflow-hidden bg-neutral-900">
-          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Solis Private Gallery" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+      <article class="project-card group rounded-2xl overflow-hidden glass-card transition duration-500 hover:-translate-y-1 hover:border-[#fbbf24]/30" data-category="commercial">
+        <div class="relative aspect-[4/3] overflow-hidden bg-neutral-900">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Solis Private Gallery in Mumbai" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
           <span class="absolute top-4 left-4 px-3 py-1 text-[10px] uppercase tracking-widest bg-black/75 backdrop-blur-md text-[#fbbf24] rounded-full">Boutique Space</span>
         </div>
         <div class="p-6">
@@ -158,31 +181,33 @@
           </div>
           <h3 class="text-2xl font-serif-display text-white mb-2">Solis Private Gallery</h3>
           <p class="text-sm text-neutral-400 font-light leading-relaxed mb-4">Monolithic plaster arches and bespoke gallery lighting crafted for a private collector and real estate showroom.</p>
-          <button onclick="openModal('Solis Private Gallery')" class="text-xs uppercase tracking-widest text-[#fbbf24] hover:underline cursor-pointer">Request Case Study →</button>
+          <button type="button" data-open-modal data-project="Solis Private Gallery" data-project-type="Commercial / Boutique Space" class="text-xs uppercase tracking-widest text-[#fbbf24] hover:underline cursor-pointer">
+            Request Case Study &rarr;
+          </button>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
   <!-- Services Grid -->
-  <section id="services" class="py-20 border-t border-white/5 bg-white/[0.01]">
+  <section id="services" class="scroll-mt-20 py-20 border-t border-white/5 bg-white/[0.01]">
     <div class="max-w-7xl mx-auto px-6">
       <div class="text-center max-w-2xl mx-auto mb-16">
         <p class="text-xs uppercase tracking-widest text-[#fbbf24] mb-2">What We Do</p>
         <h2 class="text-4xl font-serif-display text-white">End-to-End Architectural Mastery</h2>
       </div>
       <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-8 rounded-2xl glass-card">
+        <div class="p-8 rounded-2xl glass-card hover:border-[#fbbf24]/25 transition">
           <div class="text-[#fbbf24] text-sm font-mono mb-4">01</div>
           <h3 class="text-xl font-serif-display text-white mb-3">Turnkey Interior Architecture</h3>
           <p class="text-sm text-neutral-400 font-light leading-relaxed">From spatial floor planning and 3D photorealistic walkthroughs to custom furniture manufacturing and styling.</p>
         </div>
-        <div class="p-8 rounded-2xl glass-card">
+        <div class="p-8 rounded-2xl glass-card hover:border-[#fbbf24]/25 transition">
           <div class="text-[#fbbf24] text-sm font-mono mb-4">02</div>
           <h3 class="text-xl font-serif-display text-white mb-3">Real Estate Show-Villa Staging</h3>
           <p class="text-sm text-neutral-400 font-light leading-relaxed">High-converting model apartments and luxury villas designed to help developers sell units faster at top valuations.</p>
         </div>
-        <div class="p-8 rounded-2xl glass-card">
+        <div class="p-8 rounded-2xl glass-card hover:border-[#fbbf24]/25 transition">
           <div class="text-[#fbbf24] text-sm font-mono mb-4">03</div>
           <h3 class="text-xl font-serif-display text-white mb-3">3D Spatial Visualization</h3>
           <p class="text-sm text-neutral-400 font-light leading-relaxed">Interactive digital twins and lighting studies so you can experience every room before construction begins.</p>
@@ -192,35 +217,42 @@
   </section>
 
   <!-- CTA Banner -->
-  <section id="process" class="py-24 max-w-5xl mx-auto px-6 text-center">
-    <div class="p-12 md:p-16 rounded-3xl glass-card relative overflow-hidden">
+  <section id="process" class="scroll-mt-20 py-24 max-w-5xl mx-auto px-6 text-center">
+    <div class="p-10 md:p-16 rounded-3xl glass-card relative overflow-hidden">
       <p class="text-xs uppercase tracking-widest text-[#fbbf24] mb-3">Begin Your Project</p>
       <h2 class="text-4xl md:text-5xl font-serif-display text-white mb-6">Have a floor plan or property in mind?</h2>
       <p class="text-neutral-400 max-w-lg mx-auto mb-8 font-light">Book a complimentary 20-minute design discovery call. We will review your space, timeline, and investment range.</p>
-      <button onclick="openModal()" class="px-8 py-4 text-xs uppercase tracking-widest font-semibold text-white accent-gradient rounded-full hover:scale-105 transition cursor-pointer">
+      <button type="button" data-open-modal class="px-8 py-4 text-xs uppercase tracking-widest font-semibold text-white accent-gradient rounded-full hover:scale-105 transition cursor-pointer">
         Book Your Free Discovery Call
       </button>
     </div>
   </section>
 
-  <footer class="border-t border-white/10 py-10 text-center text-xs text-neutral-500">
-    <p>© 2026 CHROMA SPACES Architectural & Interior Studio. Concept Demo Website.</p>
+  <footer class="border-t border-white/10 py-10 px-6 text-center text-xs text-neutral-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; 2026 CHROMA SPACES Architectural &amp; Interior Studio. Concept Demo Website.</p>
+      <div class="flex items-center space-x-6 text-neutral-400">
+        <a href="#projects" class="hover:text-[#fbbf24] transition">Works</a>
+        <a href="#services" class="hover:text-[#fbbf24] transition">Services</a>
+        <a href="#process" class="hover:text-[#fbbf24] transition">Discovery</a>
+      </div>
+    </div>
   </footer>
 
   <!-- Consultation Modal -->
-  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="glass-card bg-[#12141a] max-w-md w-full rounded-2xl p-8 relative border border-white/15">
-      <button onclick="closeModal()" class="absolute top-4 right-5 text-neutral-400 hover:text-white text-xl cursor-pointer">&times;</button>
+  <div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div id="modal-panel" class="glass-card bg-[#12141a] max-w-md w-full rounded-2xl p-8 relative border border-white/15 shadow-2xl">
+      <button type="button" id="close-modal-btn" aria-label="Close modal" class="absolute top-4 right-5 text-neutral-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
       <p class="text-xs uppercase tracking-widest text-[#fbbf24] mb-1">Private Consultation</p>
       <h3 class="text-2xl font-serif-display text-white mb-4" id="modal-title">Book a Design Discovery Call</h3>
-      <form onsubmit="handleBooking(event)" class="space-y-4">
-        <input type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-[#fbbf24]" />
-        <input type="text" required placeholder="Phone or Email" class="w-full px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-[#fbbf24]" />
-        <select class="w-full px-4 py-2.5 rounded-lg bg-[#1a1d26] border border-white/10 text-white text-sm focus:outline-none focus:border-[#fbbf24]">
-          <option>Luxury Villa / Residence</option>
-          <option>Apartment / Penthouse</option>
-          <option>Real Estate Show Unit</option>
-          <option>Commercial / Boutique Space</option>
+      <form id="booking-form" class="space-y-4">
+        <input id="lead-name" type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-neutral-500 text-sm focus:outline-none focus:border-[#fbbf24]" />
+        <input id="lead-contact" type="text" required placeholder="Phone or Email" class="w-full px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-neutral-500 text-sm focus:outline-none focus:border-[#fbbf24]" />
+        <select id="lead-type" class="w-full px-4 py-2.5 rounded-lg bg-[#1a1d26] border border-white/10 text-white text-sm focus:outline-none focus:border-[#fbbf24]">
+          <option value="Luxury Villa / Residence">Luxury Villa / Residence</option>
+          <option value="Apartment / Penthouse">Apartment / Penthouse</option>
+          <option value="Real Estate Show Unit">Real Estate Show Unit</option>
+          <option value="Commercial / Boutique Space">Commercial / Boutique Space</option>
         </select>
         <button type="submit" class="w-full py-3 mt-2 text-xs uppercase tracking-widest font-semibold text-white accent-gradient rounded-full hover:opacity-90 transition cursor-pointer">
           Confirm Inquiry
@@ -230,35 +262,114 @@
     </div>
   </div>
 
-  <!-- Filter & Modal Script -->
+  <!-- Interactive Navigation, Filter & Modal Script -->
   <script>
-    function filterProjects(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.remove('accent-gradient', 'text-white', 'font-semibold');
-        b.classList.add('glass-card', 'text-neutral-300');
+    (function () {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const modal = document.getElementById('booking-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalTitle = document.getElementById('modal-title');
+      const bookingForm = document.getElementById('booking-form');
+      const bookingSuccess = document.getElementById('booking-success');
+      const leadName = document.getElementById('lead-name');
+      const leadType = document.getElementById('lead-type');
+      let closeTimer = null;
+
+      function toggleMobileMenu(forceClose) {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceClose === true ? false : isHidden;
+        mobileMenu.classList.toggle('hidden', !shouldOpen);
+        mobileBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      mobileBtn.addEventListener('click', function () {
+        toggleMobileMenu();
       });
-      btn.classList.remove('glass-card', 'text-neutral-300');
-      btn.classList.add('accent-gradient', 'text-white', 'font-semibold');
-      document.querySelectorAll('.project-card').forEach(card => {
-        card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
+
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          toggleMobileMenu(true);
+        });
       });
-    }
 
-    function openModal(projectName) {
-      document.getElementById('booking-success').classList.add('hidden');
-      document.getElementById('modal-title').textContent = projectName ? `Inquire: ${projectName}` : 'Book a Design Discovery Call';
-      document.getElementById('booking-modal').classList.replace('hidden', 'flex');
-    }
+      function filterProjects(category, activeBtn) {
+        document.querySelectorAll('.filter-btn').forEach(function (btn) {
+          btn.classList.remove('accent-gradient', 'text-white', 'font-semibold');
+          btn.classList.add('glass-card', 'text-neutral-300');
+        });
+        activeBtn.classList.remove('glass-card', 'text-neutral-300');
+        activeBtn.classList.add('accent-gradient', 'text-white', 'font-semibold');
 
-    function closeModal() {
-      document.getElementById('booking-modal').classList.replace('flex', 'hidden');
-    }
+        document.querySelectorAll('.project-card').forEach(function (card) {
+          const matches = category === 'all' || card.dataset.category === category;
+          card.style.display = matches ? 'block' : 'none';
+        });
+      }
 
-    function handleBooking(e) {
-      e.preventDefault();
-      document.getElementById('booking-success').classList.remove('hidden');
-      setTimeout(closeModal, 2200);
-    }
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterProjects(btn.dataset.filter, btn);
+        });
+      });
+
+      function openModal(projectName, projectType) {
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+        toggleMobileMenu(true);
+        bookingForm.reset();
+        bookingSuccess.classList.add('hidden');
+        modalTitle.textContent = projectName ? 'Inquire: ' + projectName : 'Book a Design Discovery Call';
+        if (projectType) {
+          leadType.value = projectType;
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(function () {
+          leadName.focus();
+        }, 50);
+      }
+
+      function closeModal() {
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          openModal(trigger.dataset.project || '', trigger.dataset.projectType || '');
+        });
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      bookingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        bookingSuccess.classList.remove('hidden');
+        closeTimer = setTimeout(function () {
+          bookingForm.reset();
+          closeModal();
+        }, 2000);
+      });
+    })();
   </script>
 </body>
 </html>
